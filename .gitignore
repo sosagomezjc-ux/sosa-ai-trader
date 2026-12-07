@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+data/
+*.json.lock
+state.json
+state*.json
+*.csv
+historical_results/
+resultados/
+*.pem
+*.key
