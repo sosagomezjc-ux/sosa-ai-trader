@@ -10,3 +10,10 @@
 - Never put real or paper account snapshots, operation history or credentials into this public repository.
 - No live execution, no generative AI, no dashboard yet.
 - Do not use local synthetic tests as evidence of market profitability.
+
+## Candidate update — 2026-12-09
+- Added alpha.py: fixed trend and breakout signals, closed 15-minute bars, 96-bar slow average and 16-bar fast average. These are experimental choices, not optimized parameters.
+- Added alpha_compare.py: compares baseline and two candidates on development interval only, assumed per-side fees 0.4%, 0.8%, 1.6%; no holdout selection or production changes.
+- Added four synthetic unit tests in test_alpha.py. Not executed in this run; Python execution of the published files has not been verified. Run python -m unittest discover -v before use.
+- Real historical bid/ask data still missing. No market performance claims. Freeze selection and run untouched holdout only after development comparison; candidate-specific holdout runner remains to be implemented.
+- No deployment or account-state changes. PAPER_ONLY remains mandatory.
