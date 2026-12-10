@@ -17,3 +17,8 @@
 - Added four synthetic unit tests in test_alpha.py. Not executed in this run; Python execution of the published files has not been verified. Run python -m unittest discover -v before use.
 - Real historical bid/ask data still missing. No market performance claims. Freeze selection and run untouched holdout only after development comparison; candidate-specific holdout runner remains to be implemented.
 - No deployment or account-state changes. PAPER_ONLY remains mandatory.
+
+## Candidate update — 2026-12-10
+- Added alpha_holdout.py: explicit single-strategy final holdout, selection-record consistency check, SHA256 input fingerprints, assumed 0.8% per-side base fee and doubled stress fee. Selection record does not prove independence or source authenticity; both remain unverified.
+- Added three regression tests in test_alpha_holdout.py. New tests not executed in this run; no new test-pass claim.
+- No real-market replay: verified long bid/ask history still unavailable. No deployment, no account changes. Next: execute complete suite and obtain documented historical data before freezing selection.
