@@ -39,14 +39,20 @@ def load_csv(path, candle=False):
 def replay(candles, quotes, start, end, fee):
     if not 0 <= fee < .1 or end <= start:
         raise ValueError('invalid test range or fee')
-    times = list(candles)
+    if start % 60 or end % 60:
+        raise ValueError('replay boundaries must align to minutes')
+    selected = sorted(t for t in quotes if start <= t < end)
+    if len(selected) != (end-start)//60 or any(t != start+i*60 for i,t in enumerate(selected)):
+        raise ValueError('incomplete replay quote interval')
+    times = sorted(candles)
+    if any(b-a != 900 for a,b in zip(times,times[1:])):
+        raise ValueError('incomplete candle calendar')
     state = paper.fresh()
     count, max_dd, worst_day = 0, 0., 0.
     first = last = None
     with patch.object(paper, 'FEE', fee):
-        for ts,snapshot in quotes.items():
-            if not start <= ts < end:
-                continue
+        for ts in selected:
+            snapshot = quotes[ts]
             n = bisect_right(times,ts-900)
             if n < 51 or times[n-1] != ts//900*900-900:
                 raise ValueError('missing closed-candle warmup')
