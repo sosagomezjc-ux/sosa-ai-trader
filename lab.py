@@ -47,6 +47,10 @@ def replay(candles, quotes, start, end, fee):
     times = sorted(candles)
     if any(b-a != 900 for a,b in zip(times,times[1:])):
         raise ValueError('incomplete candle calendar')
+    if any(t % 900 or set(candles[t]) != set(PAIRS) for t in times):
+        raise ValueError('invalid candle alignment or universe')
+    if any(set(quotes[t]) != set(PAIRS) for t in selected):
+        raise ValueError('incomplete quote universe')
     state = paper.fresh()
     count, max_dd, worst_day = 0, 0., 0.
     first = last = None
