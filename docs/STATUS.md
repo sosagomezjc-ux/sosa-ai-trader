@@ -27,3 +27,8 @@
 - Hardened replay: reject missing first, middle or last quote minutes, non-minute boundaries and discontinuous candle calendars; sort timestamps before replay. Prevents partial windows from masquerading as complete validation.
 - Added three regression test methods in test_replay_coverage.py. Python suite not executed in this run; no new pass claim. Run python -m unittest discover -v before use.
 - Verified long historical bid/ask data still missing; no real-market replay or deployment. Next: execute suite and acquire documented quote history.
+
+## Candidate update — 2026-12-12
+- Replay now rejects misaligned candle timestamps and incomplete candle or quote symbol universes even when called directly rather than via CSV loader.
+- Added three regression tests in test_replay_universe.py. Local checkout failed because GitHub DNS resolution was unavailable; tests not executed. No new test-pass claim.
+- Real historical bid/ask data and full suite execution remain outstanding. No deployment or account-state changes.
